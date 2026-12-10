@@ -2,5 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Nomad Uploader - Authorization</title></head>
 <body style="font-family:sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem">
 <h1>Authorization received</h1>
-<p>You can close this page. The AI Nomad Uploader app finishes the authorization of its own TikTok account.</p>
+<p>Copy this authorization code into the AI Nomad Uploader to finish connecting our own TikTok account:</p>
+<pre id="c" style="background:#f0ece0;padding:12px;border-radius:8px;word-break:break-all;white-space:pre-wrap"></pre>
+<p id="e" style="color:#a33"></p>
+<script>
+var p=new URLSearchParams(location.search);
+document.getElementById('c').textContent=p.get('code')||'';
+if(p.get('error')) document.getElementById('e').textContent='Authorization error: '+p.get('error')+' '+(p.get('error_description')||'');
+</script>
 </body></html>
